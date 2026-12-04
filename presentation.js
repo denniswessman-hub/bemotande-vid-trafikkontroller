@@ -1,7 +1,11 @@
 const studies = document.querySelector("#studies");
 const openStudies = document.querySelector("#open-studies");
-openStudies.hidden = false;
-openStudies.addEventListener("click", () => studies.showModal());
+if (typeof studies.showModal === "function") {
+  openStudies.hidden = false;
+  openStudies.setAttribute("aria-haspopup", "dialog");
+  openStudies.setAttribute("aria-controls", "studies");
+  openStudies.addEventListener("click", () => studies.showModal());
+}
 
 const listen = document.querySelector("#listen");
 const podcast = document.querySelector("#podcast");
